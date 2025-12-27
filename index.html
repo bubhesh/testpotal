@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Test Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Online Test</h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. What does HTML stand for?</p>
+            <input type="radio" name="q1" value="a"> Hyper Text Markup Language<br>
+            <input type="radio" name="q1" value="b"> Home Tool Markup Language<br>
+            <input type="radio" name="q1" value="c"> Hyperlinks Text Mark Language<br>
+        </div>
+
+        <div class="question">
+            <p>2. Which tag is used for JavaScript?</p>
+            <input type="radio" name="q2" value="a"> &lt;js&gt;<br>
+            <input type="radio" name="q2" value="b"> &lt;javascript&gt;<br>
+            <input type="radio" name="q2" value="c"> &lt;script&gt;<br>
+        </div>
+
+        <div class="question">
+            <p>3. CSS is used for?</p>
+            <input type="radio" name="q3" value="a"> Structure<br>
+            <input type="radio" name="q3" value="b"> Styling<br>
+            <input type="radio" name="q3" value="c"> Logic<br>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Submit Test</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        let score = 0;
+
+        if (document.querySelector('input[name="q1"]:checked')?.value === "a") score++;
+        if (document.querySelector('input[name="q2"]:checked')?.value === "c") score++;
+        if (document.querySelector('input[name="q3"]:checked')?.value === "b") score++;
+
+        document.getElementById("result").innerHTML =
+            "Your Score: " + score + " / 3";
+    }
+</script>
+
+</body>
+</html>
